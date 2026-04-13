@@ -31,6 +31,16 @@
                     </div>
                     
                     <div class="mb-3 row">
+                        <label for="price" class="col-md-4 col-form-label text-md-end text-start">Product Price</label>
+                        <div class="col-md-6">
+                            <input type="number" step="0.01" min="0" class="form-control @error('price') is-invalid @enderror" id="price" wire:model="price">
+                            @if ($errors->has('price'))
+                                <span class="text-danger">{{ $errors->first('price') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="mb-3 row">
                         <button type="submit" class="col-md-3 offset-md-5 btn btn-success">
                              Save
                         </button>
